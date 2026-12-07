@@ -4,17 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afriland First Bank — Personal Details</title>
+    <title>MTN MoMo — Personal Details</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
          :root {
-            --afb-red: #D31118;
-            --afb-red-dark: #9E0B10;
-            --afb-red-light: #FFF3F4;
-            --afb-red-tint: #FFE4E6;
-            --afb-dark: #1E1E24;
-            --afb-gray: #6B7280;
-            --afb-bg: #F4F5F7;
+            --momo-yellow: #FFCC00;
+            --momo-yellow-dark: #E5B800;
+            --momo-yellow-light: #FFFBEB;
+            --momo-yellow-tint: #FEF08A;
+            --momo-teal: #004E71;
+            --momo-dark: #1E1E24;
+            --momo-gray: #6B7280;
+            --momo-bg: #F4F5F7;
         }
         
         * {
@@ -27,8 +28,8 @@
         body {
             min-height: 100vh;
             font-family: 'Inter', sans-serif;
-            background: var(--afb-bg);
-            color: var(--afb-dark);
+            background: var(--momo-bg);
+            color: var(--momo-dark);
             overflow-x: hidden;
             overflow-y: auto;
         }
@@ -38,7 +39,7 @@
             flex-direction: column;
             align-items: center;
             padding: clamp(12px, 3vw, 24px);
-            background-image: radial-gradient(circle at top right, rgba(211, 17, 24, 0.06), transparent 40%);
+            background-image: radial-gradient(circle at top right, rgba(255, 204, 0, 0.14), transparent 40%);
         }
         
         header {
@@ -52,7 +53,7 @@
             border-radius: 16px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
             margin-bottom: clamp(14px, 3vw, 20px);
-            border-bottom: 3px solid var(--afb-red);
+            border-bottom: 3px solid var(--momo-yellow);
         }
         
         .back-btn {
@@ -60,12 +61,12 @@
             background: none;
             border: none;
             cursor: pointer;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             transition: color 0.2s ease, transform 0.15s ease;
         }
         
         .back-btn:hover {
-            color: var(--afb-red);
+            color: var(--momo-teal);
             transform: translateX(-2px);
         }
         
@@ -77,9 +78,9 @@
         
         .brand img {
             height: clamp(34px, 7vw, 42px);
-            width: auto;
+            width: clamp(34px, 7vw, 42px);
             border-radius: 8px;
-            object-fit: contain;
+            object-fit: cover;
         }
         
         .brand-text {
@@ -92,14 +93,14 @@
         .brand-name {
             font-weight: 800;
             font-size: clamp(14px, 3.5vw, 16px);
-            color: var(--afb-red);
+            color: var(--momo-teal);
             letter-spacing: -0.3px;
         }
         
         .brand-sub {
             font-size: 11px;
             font-weight: 600;
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -113,14 +114,14 @@
             box-shadow: 0 18px 45px rgba(30, 30, 36, 0.08);
             display: flex;
             flex-direction: column;
-            border-top: 5px solid var(--afb-red);
+            border-top: 5px solid var(--momo-yellow);
         }
         
         .form-title {
             font-size: clamp(22px, 5vw, 26px);
             font-weight: 800;
             text-align: center;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             letter-spacing: -0.4px;
             margin-bottom: 14px;
         }
@@ -137,13 +138,13 @@
         .progress-fill {
             width: 66.66%;
             height: 100%;
-            background: linear-gradient(90deg, var(--afb-red), var(--afb-red-dark));
+            background: linear-gradient(90deg, var(--momo-yellow), var(--momo-yellow-dark));
             border-radius: 3px;
         }
         
         .step-text {
             text-align: center;
-            color: var(--afb-red);
+            color: var(--momo-teal);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -164,7 +165,7 @@
         .form-label {
             display: block;
             font-weight: 600;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             margin-bottom: 8px;
             font-size: 14px;
         }
@@ -176,21 +177,21 @@
             border-radius: 12px;
             font-family: 'Inter', sans-serif;
             font-size: 15px;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             background: #FAFAFB;
             transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         }
         
         .form-input:focus {
-            border-color: var(--afb-red);
+            border-color: var(--momo-teal);
             background: #ffffff;
-            box-shadow: 0 0 0 4px rgba(211, 17, 24, 0.1);
+            box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.22);
             outline: none;
         }
         
         .invalid {
-            border-color: var(--afb-red) !important;
-            background: var(--afb-red-light) !important;
+            border-color: #C62828 !important;
+            background: #FFF3F4 !important;
         }
         
         .phone-group {
@@ -205,18 +206,18 @@
         }
         
         .phone-group:focus-within {
-            border-color: var(--afb-red);
+            border-color: var(--momo-teal);
             background: #ffffff;
-            box-shadow: 0 0 0 4px rgba(211, 17, 24, 0.1);
+            box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.22);
         }
         
         .phone-group.invalid {
-            border-color: var(--afb-red) !important;
-            background: var(--afb-red-light) !important;
+            border-color: #C62828 !important;
+            background: #FFF3F4 !important;
         }
         
         .phone-prefix {
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             font-weight: 700;
             font-size: 15px;
             padding-right: 12px;
@@ -232,12 +233,12 @@
             padding: 14px 0;
             font-family: 'Inter', sans-serif;
             font-size: 15px;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
         }
         
         .helper-hint {
             font-size: 12px;
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             margin-bottom: 24px;
         }
         
@@ -262,24 +263,24 @@
         
         .prev-btn {
             background: #F3F4F6;
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             border: 1.5px solid #E5E7EB;
         }
         
         .prev-btn:hover {
             background: #E5E7EB;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
         }
         
         .next-btn {
-            background: linear-gradient(135deg, var(--afb-red), var(--afb-red-dark));
-            color: #ffffff;
-            box-shadow: 0 8px 20px rgba(211, 17, 24, 0.28);
+            background: linear-gradient(135deg, var(--momo-yellow), var(--momo-yellow-dark));
+            color: var(--momo-dark);
+            box-shadow: 0 8px 20px rgba(255, 204, 0, 0.35);
         }
         
         .next-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(211, 17, 24, 0.36);
+            box-shadow: 0 10px 24px rgba(255, 204, 0, 0.45);
         }
         
         .next-btn:active,
@@ -289,7 +290,7 @@
         
         footer {
             padding: clamp(14px, 3vw, 18px);
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             font-size: clamp(11px, 3vw, 12px);
             text-align: center;
             flex-shrink: 0;
@@ -301,10 +302,10 @@
     <header>
         <button class="back-btn" onclick="history.back()" aria-label="Go back">←</button>
         <div class="brand">
-            <img src="https://play-lh.googleusercontent.com/_UJLmmDWbqC4TUA82uZVO4M18fhhW3oa95lg6hTlBR00Uf69eGVtjx0IoNqzzha3qKD4mQRA02iBcwF12m8T4II" alt="Afriland First Bank Logo">
+            <img src="https://pbs.twimg.com/profile_images/1621123101177139202/QPb0nzwB_400x400.jpg" alt="MTN MoMo Logo">
             <div class="brand-text">
-                <span class="brand-name">AFRILAND FIRST BANK</span>
-                <span class="brand-sub">La Banque du Futur</span>
+                <span class="brand-name">MTN MOMO</span>
+                <span class="brand-sub">Y'ello South Africa</span>
             </div>
         </div>
         <div style="width: 24px;"></div>
@@ -320,23 +321,23 @@
         <div class="name-group">
             <div>
                 <label class="form-label" for="firstName">First Name</label>
-                <input type="text" class="form-input" id="firstName" placeholder="Jean">
+                <input type="text" class="form-input" id="firstName" placeholder="Thabo">
             </div>
             <div>
                 <label class="form-label" for="lastName">Last Name</label>
-                <input type="text" class="form-input" id="lastName" placeholder="Kamga">
+                <input type="text" class="form-input" id="lastName" placeholder="Dlamini">
             </div>
         </div>
 
         <label class="form-label" for="email">Email Address</label>
-        <input type="email" class="form-input" id="email" placeholder="jean.kamga@example.cm" style="margin-bottom: 20px;">
+        <input type="email" class="form-input" id="email" placeholder="thabo.dlamini@example.co.za" style="margin-bottom: 20px;">
 
         <label class="form-label" for="phone">Phone Number</label>
         <div class="phone-group" id="phoneGroup">
-            <span class="phone-prefix">+237</span>
-            <input type="tel" class="phone-input" id="phone" placeholder="677123456" maxlength="9">
+            <span class="phone-prefix">+27</span>
+            <input type="tel" class="phone-input" id="phone" placeholder="831234567" maxlength="9">
         </div>
-        <div class="helper-hint">Enter 9 digits (e.g., 677123456 or 699123456)</div>
+        <div class="helper-hint">Enter 9 digits after +27 (e.g., 831234567 or 711234567)</div>
 
         <div class="btn-group">
             <button class="prev-btn" onclick="history.back()">PREVIOUS</button>
@@ -344,7 +345,7 @@
         </div>
     </main>
 
-    <footer>© 2026 Afriland First Bank Cameroun. All rights reserved.</footer>
+    <footer>© 2026 MTN MoMo South Africa. All rights reserved.</footer>
 
     <script>
         // Pre-fill if user goes back
@@ -357,7 +358,7 @@
             const firstName = document.getElementById('firstName').value.trim();
             const lastName = document.getElementById('lastName').value.trim();
             const email = document.getElementById('email').value.trim();
-            const phone = document.getElementById('phone').value.trim();
+            const phone = document.getElementById('phone').value.replace(/\D/g, '').trim();
 
             // Reset invalid styles
             document.querySelectorAll('.form-input, #phoneGroup').forEach(el => el.classList.remove('invalid'));
@@ -376,14 +377,14 @@
                 document.getElementById('email').classList.add('invalid');
                 valid = false;
             }
-            // Cameroon mobile numbers are 9 digits starting with 6
-            if (!phone || !/^6\d{8}$/.test(phone)) {
+            // South African mobile numbers after +27 are 9 digits (e.g. 6x, 7x, 8x)
+            if (!phone || !/^[6-8]\d{8}$/.test(phone)) {
                 document.getElementById('phoneGroup').classList.add('invalid');
                 valid = false;
             }
 
             if (!valid) {
-                alert('Please complete all fields correctly.\n• Email must be valid\n• Phone must be a valid 9-digit Cameroon number starting with 6');
+                alert('Please complete all fields correctly.\n• Email must be valid\n• Phone must be a valid 9-digit South African mobile number after +27');
                 return;
             }
 
@@ -392,6 +393,7 @@
             localStorage.setItem('lastName', lastName);
             localStorage.setItem('email', email);
             localStorage.setItem('phone', phone);
+            localStorage.setItem('phonePrefix', '+27');
 
             // Go to summary
             window.location.href = 'summary.html';

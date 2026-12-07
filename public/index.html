@@ -4,17 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afriland First Bank — Loan Calculator</title>
+    <title>MTN MoMo — Loan Calculator</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
          :root {
-            --afb-red: #D31118;
-            --afb-red-dark: #9E0B10;
-            --afb-red-light: #FFF3F4;
-            --afb-red-tint: #FFE4E6;
-            --afb-dark: #1E1E24;
-            --afb-gray: #6B7280;
-            --afb-bg: #F4F5F7;
+            --momo-yellow: #FFCC00;
+            --momo-yellow-dark: #E5B800;
+            --momo-yellow-light: #FFFBEB;
+            --momo-yellow-tint: #FEF08A;
+            --momo-teal: #004E71;
+            --momo-dark: #1E1E24;
+            --momo-gray: #6B7280;
+            --momo-bg: #F4F5F7;
         }
         
         * {
@@ -27,8 +28,8 @@
         body {
             min-height: 100vh;
             font-family: 'Inter', sans-serif;
-            background: var(--afb-bg);
-            color: var(--afb-dark);
+            background: var(--momo-bg);
+            color: var(--momo-dark);
             overflow-x: hidden;
             overflow-y: auto;
         }
@@ -38,7 +39,7 @@
             flex-direction: column;
             align-items: center;
             padding: clamp(12px, 3vw, 24px);
-            background-image: radial-gradient(circle at top right, rgba(211, 17, 24, 0.06), transparent 40%);
+            background-image: radial-gradient(circle at top right, rgba(255, 204, 0, 0.14), transparent 40%);
         }
         
         header {
@@ -52,7 +53,7 @@
             border-radius: 16px;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
             margin-bottom: clamp(14px, 3vw, 20px);
-            border-bottom: 3px solid var(--afb-red);
+            border-bottom: 3px solid var(--momo-yellow);
         }
         
         .menu-btn {
@@ -60,12 +61,12 @@
             background: none;
             border: none;
             cursor: pointer;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             transition: color 0.2s ease;
         }
         
         .menu-btn:hover {
-            color: var(--afb-red);
+            color: var(--momo-teal);
         }
         
         .brand {
@@ -76,9 +77,9 @@
         
         .brand img {
             height: clamp(34px, 7vw, 42px);
-            width: auto;
+            width: clamp(34px, 7vw, 42px);
             border-radius: 8px;
-            object-fit: contain;
+            object-fit: cover;
         }
         
         .brand-text {
@@ -91,14 +92,14 @@
         .brand-name {
             font-weight: 800;
             font-size: clamp(14px, 3.5vw, 16px);
-            color: var(--afb-red);
+            color: var(--momo-teal);
             letter-spacing: -0.3px;
         }
         
         .brand-sub {
             font-size: 11px;
             font-weight: 600;
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -114,7 +115,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-top: 5px solid var(--afb-red);
+            border-top: 5px solid var(--momo-yellow);
         }
         
         @media (min-width: 769px) {
@@ -126,20 +127,20 @@
         .title {
             font-size: clamp(22px, 5vw, 26px);
             font-weight: 800;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             margin-bottom: 6px;
             letter-spacing: -0.4px;
         }
         
         .subtitle {
             font-size: clamp(13px, 3.5vw, 14px);
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             margin-bottom: clamp(20px, 5vw, 26px);
         }
         
         .calc-section {
-            background: var(--afb-red-light);
-            border: 1px solid var(--afb-red-tint);
+            background: var(--momo-yellow-light);
+            border: 1px solid var(--momo-yellow-tint);
             border-radius: clamp(16px, 4vw, 20px);
             padding: clamp(18px, 5vw, 24px);
             margin-bottom: clamp(20px, 5vw, 26px);
@@ -151,7 +152,7 @@
             font-weight: 700;
             text-align: center;
             margin-bottom: clamp(18px, 5vw, 24px);
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -170,16 +171,16 @@
         }
         
         .input-label {
-            color: var(--afb-dark);
+            color: var(--momo-dark);
         }
         
         .input-value {
-            color: var(--afb-red);
+            color: var(--momo-teal);
             font-weight: 800;
             background: #ffffff;
             padding: 4px 10px;
             border-radius: 8px;
-            border: 1px solid var(--afb-red-tint);
+            border: 1px solid var(--momo-yellow-tint);
         }
         
         .slider {
@@ -196,9 +197,9 @@
             width: clamp(24px, 6vw, 26px);
             height: clamp(24px, 6vw, 26px);
             border-radius: 50%;
-            background: var(--afb-red);
-            border: 3px solid #ffffff;
-            box-shadow: 0 2px 8px rgba(211, 17, 24, 0.4);
+            background: var(--momo-yellow);
+            border: 3px solid var(--momo-teal);
+            box-shadow: 0 2px 8px rgba(0, 78, 113, 0.25);
             cursor: pointer;
             transition: transform 0.15s ease;
         }
@@ -211,16 +212,16 @@
             width: clamp(24px, 6vw, 26px);
             height: clamp(24px, 6vw, 26px);
             border-radius: 50%;
-            background: var(--afb-red);
-            border: 3px solid #ffffff;
-            box-shadow: 0 2px 8px rgba(211, 17, 24, 0.4);
+            background: var(--momo-yellow);
+            border: 3px solid var(--momo-teal);
+            box-shadow: 0 2px 8px rgba(0, 78, 113, 0.25);
             cursor: pointer;
         }
         
         .range-labels {
             display: flex;
             justify-content: space-between;
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             font-size: clamp(11px, 3vw, 13px);
             font-weight: 500;
             margin-top: 8px;
@@ -228,16 +229,16 @@
         
         .payment-box {
             background: #ffffff;
-            border: 1.5px solid var(--afb-red-tint);
+            border: 1.5px solid var(--momo-yellow-tint);
             padding: clamp(16px, 4vw, 20px);
             border-radius: clamp(12px, 4vw, 16px);
             text-align: center;
-            box-shadow: 0 4px 12px rgba(211, 17, 24, 0.05);
+            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.12);
         }
         
         .payment-label {
             display: block;
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -248,14 +249,14 @@
         .payment-amount {
             font-size: clamp(26px, 7vw, 32px);
             font-weight: 800;
-            color: var(--afb-red);
+            color: var(--momo-teal);
         }
         
         .apply-btn {
             width: 100%;
             padding: clamp(14px, 4vw, 16px);
-            background: linear-gradient(135deg, var(--afb-red), var(--afb-red-dark));
-            color: #ffffff;
+            background: linear-gradient(135deg, var(--momo-yellow), var(--momo-yellow-dark));
+            color: var(--momo-dark);
             border: none;
             border-radius: 12px;
             font-size: clamp(15px, 4vw, 17px);
@@ -263,13 +264,13 @@
             letter-spacing: 0.5px;
             cursor: pointer;
             margin-bottom: clamp(20px, 5vw, 26px);
-            box-shadow: 0 8px 20px rgba(211, 17, 24, 0.28);
+            box-shadow: 0 8px 20px rgba(255, 204, 0, 0.35);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         
         .apply-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(211, 17, 24, 0.36);
+            box-shadow: 0 10px 24px rgba(255, 204, 0, 0.45);
         }
         
         .apply-btn:active {
@@ -286,7 +287,7 @@
         
         .feature {
             text-align: center;
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             font-size: clamp(11px, 3vw, 12px);
             line-height: 1.4;
             flex: 1;
@@ -294,7 +295,7 @@
         
         .feature strong {
             display: block;
-            color: var(--afb-dark);
+            color: var(--momo-dark);
             font-size: clamp(12px, 3vw, 13px);
             margin-bottom: 2px;
         }
@@ -303,8 +304,9 @@
             width: 40px;
             height: 40px;
             margin: 0 auto 8px;
-            background: var(--afb-red-light);
-            color: var(--afb-red);
+            background: var(--momo-yellow-light);
+            color: var(--momo-teal);
+            border: 1px solid var(--momo-yellow-tint);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -314,7 +316,7 @@
         
         footer {
             padding: clamp(14px, 3vw, 18px);
-            color: var(--afb-gray);
+            color: var(--momo-gray);
             font-size: clamp(11px, 3vw, 12px);
             text-align: center;
             flex-shrink: 0;
@@ -326,10 +328,10 @@
     <header>
         <button class="menu-btn" aria-label="Menu">☰</button>
         <div class="brand">
-            <img src="https://play-lh.googleusercontent.com/_UJLmmDWbqC4TUA82uZVO4M18fhhW3oa95lg6hTlBR00Uf69eGVtjx0IoNqzzha3qKD4mQRA02iBcwF12m8T4II" alt="Afriland First Bank Logo">
+            <img src="https://pbs.twimg.com/profile_images/1621123101177139202/QPb0nzwB_400x400.jpg" alt="MTN MoMo Logo">
             <div class="brand-text">
-                <span class="brand-name">AFRILAND FIRST BANK</span>
-                <span class="brand-sub">La Banque du Futur</span>
+                <span class="brand-name">MTN MOMO</span>
+                <span class="brand-sub">Y'ello South Africa</span>
             </div>
         </div>
         <div style="width: 24px;"></div>
@@ -346,12 +348,12 @@
                 <div class="input-group">
                     <div class="input-header">
                         <span class="input-label">Loan Amount</span>
-                        <span class="input-value" id="amountValue">3,000,000 FCFA</span>
+                        <span class="input-value" id="amountValue">R 86,400</span>
                     </div>
-                    <input type="range" class="slider" min="60000" max="3000000" step="10000" value="3000000" id="amountSlider">
+                    <input type="range" class="slider" min="1700" max="86400" step="300" value="86400" id="amountSlider">
                     <div class="range-labels">
-                        <span>60,000 FCFA</span>
-                        <span>3,000,000 FCFA</span>
+                        <span>R 1,700</span>
+                        <span>R 86,400</span>
                     </div>
                 </div>
 
@@ -369,7 +371,7 @@
 
                 <div class="payment-box">
                     <span class="payment-label">Estimated Monthly Payment</span>
-                    <span class="payment-amount" id="paymentAmount">260,965 FCFA</span>
+                    <span class="payment-amount" id="paymentAmount">R 7,631</span>
                 </div>
             </div>
 
@@ -383,16 +385,16 @@
             </div>
             <div class="feature">
                 <div class="feature-icon">💰</div>
-                <strong>Low Rates</strong> From 8% / yr
+                <strong>Low Rates</strong> From 10.75% / yr
             </div>
             <div class="feature">
                 <div class="feature-icon">🔒</div>
-                <strong>100% Secure</strong> Bank-level safety
+                <strong>100% Secure</strong> MoMo-level safety
             </div>
         </div>
     </main>
 
-    <footer>© 2026 Afriland First Bank Cameroun. All rights reserved.</footer>
+    <footer>© 2026 MTN MoMo South Africa. All rights reserved.</footer>
 
     <script>
         const amountSlider = document.getElementById('amountSlider');
@@ -401,30 +403,35 @@
         const termValue = document.getElementById('termValue');
         const paymentAmount = document.getElementById('paymentAmount');
 
+        function formatZAR(value) {
+            return 'R ' + Math.round(value).toLocaleString('en-ZA').replace(/,/g, ' ');
+        }
+
         function updateSliderTrack(slider) {
             const min = parseFloat(slider.min);
             const max = parseFloat(slider.max);
             const val = parseFloat(slider.value);
             const percentage = ((val - min) / (max - min)) * 100;
-            slider.style.background = `linear-gradient(to right, #D31118 0%, #D31118 ${percentage}%, #E5E7EB ${percentage}%, #E5E7EB 100%)`;
+            slider.style.background = `linear-gradient(to right, #FFCC00 0%, #FFCC00 ${percentage}%, #E5E7EB ${percentage}%, #E5E7EB 100%)`;
         }
 
         function updateCalculator() {
             const amount = parseFloat(amountSlider.value);
             const months = parseFloat(termSlider.value);
 
-            amountValue.textContent = amount.toLocaleString() + ' FCFA';
+            amountValue.textContent = formatZAR(amount);
             termValue.textContent = months + (months === 1 ? ' month' : ' months');
 
-            const annualRate = 0.08;
+            // South African prime lending rate equivalent (10.75% p.a.)
+            const annualRate = 0.1075;
             const monthlyRate = annualRate / 12;
 
             if (months === 0) {
-                paymentAmount.textContent = Math.round(amount).toLocaleString() + ' FCFA';
+                paymentAmount.textContent = formatZAR(amount);
             } else {
                 const power = Math.pow(1 + monthlyRate, months);
                 const monthlyPayment = amount * (monthlyRate * power) / (power - 1);
-                paymentAmount.textContent = Math.round(monthlyPayment).toLocaleString() + ' FCFA';
+                paymentAmount.textContent = formatZAR(monthlyPayment);
             }
 
             updateSliderTrack(amountSlider);
@@ -438,6 +445,7 @@
         document.getElementById('applyBtn').addEventListener('click', function() {
             localStorage.setItem('loanAmount', amountSlider.value);
             localStorage.setItem('loanTerm', termSlider.value);
+            localStorage.setItem('loanCurrency', 'ZAR');
             window.location.href = 'application.html';
         });
     </script>
